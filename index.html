@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi novia bonita ❤️</title>
+    <style>
+        :root {
+            --rosa-fondo: #fce4ec;
+            --transicion: all 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background-color: var(--rosa-fondo);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .contenedor-escena {
+            position: relative;
+            width: 450px;
+            height: 450px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .capa {
+            position: absolute;
+            width: 100%;
+            height: auto;
+            transition: var(--transicion);
+            z-index: 2;
+        }
+
+        #snoopy { z-index: 1; }
+        #tapa-blanca { z-index: 3; }
+        #tapa-corazon { z-index: 5; cursor: pointer; }
+
+        #scroll-mensaje {
+            position: absolute;
+            width: 280px;
+            height: 350px;
+            background: white;
+            z-index: 4;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            padding: 20px;
+            overflow-y: auto;
+            opacity: 0;
+            transform: scale(0.1); 
+            transition: var(--transicion);
+            pointer-events: none;
+        }
+
+        /* --- ANIMACIONES --- */
+        .abierto #tapa-corazon {
+            transform: translateY(-160%) rotate(-10deg);
+            opacity: 0;
+        }
+
+        .abierto #scroll-mensaje {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: all;
+        }
+
+        .finalizado #scroll-mensaje {
+            transform: translateY(-250%) scale(0.5); /* Se va hacia arriba y encoge */
+            opacity: 0;
+        }
+
+        .finalizado #tapa-blanca {
+            transform: translateY(180%) rotate(15deg); /* Cae hacia abajo */
+            opacity: 0;
+        }
+
+        .contenido-scroll { text-align: center; color: #444; }
+        .foto-media { width: 100%; border-radius: 8px; margin: 15px 0; }
+        .texto-final { font-size: 0.8rem; color: #ff80ab; font-weight: bold; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-escena" id="regalo">
+        <img src="caja.png" id="snoopy" class="capa">
+
+        <img src="tapa baja.png" id="tapa-blanca" class="capa">
+
+        <div id="scroll-mensaje" onscroll="chequearScroll(this)">
+            <div class="contenido-scroll">
+                <img src="asasasa.jpg" class="foto-media">
+                <h3>Hola, Amorcito ❤️</h3>
+                <p>Quise hacerte este regalo para ti..</p>
+                <img src="img1.jpg" class="foto-media">
+                <img src="img3.jpg" class="foto-media">
+                <img src="img2.jpg" class="foto-media">
+                <p>Pondira muchas fotos aqui pero tu nada mas no quieres que nos tomemos jsjs.</p>
+                <img src="sep3.jpg" class="foto-media">
+                <img src="sep2.jpg" class="foto-media">
+                <p class="texto-final">Estoy tan agradecido por poder conocerte, feliz de llegar tan lejos con vos, estoy feliz de tener tu amor, aunque sea de lejos, es un gran placer de vida después de tantos bajones, y que a pesar de todo solo quiero seguir estando contigo mucho tiempo. Porque, mi amor, incluso si llegara a perder todo, hasta el punto de perderme a mi mismo y no recordar el camino a casa, sos lo único que recordaría siempre. No podría olvidarme nunca de vos, de todo lo que me haces sentir. De todas las cosas que pasamos y hicimos juntos, te amo demasiado, mi esposa bonita. Te amo tanto de verdad, tanto, tanto, y podría seguir repitiendo esto muchas veces. Cuando hablamos puedo olvidarme de todos mis problemas, es como si mi vida se tornara de los más hermosos colores, por que. llegaste vos y convertiste todo en felicidad, sólo puedo centrarme en vos y en mantener esa felicidad. ojitos bonitos, si quisieras si me encantaria poder pasar toda una vida y mas juntos a tu lado sin importar lo que pase.</p>
+                <img src="sep1.jpg" class="foto-media">
+                <div style="height: 30px;"></div>
+                <p>Tal vez hay dias en los que no pudimos hablar ni tan sólo un por dos minutos, tal vez hubieron días muy dificiles para nosotros, pero déjame decirte que ninguno de esos obstáculos logrará cambiar mi amor por vos, por nada del mundo pienso sacarte de mi corazón, mi alma realmente te adora, lloraria demasiado si llegase a perderte, te prometo que seguiré amándote tanto y mucho más que nunca, y en serio espero jamas llegues a dudar de lo mucho que te amo y de lo mucho que me gusta estar contigo, porque sabes que el amor que te tengo no se termina con nada. Te amo con mi corazón y de manera sincera, jamás dejaré de amarte como lo hago ahora. Los días que pasaremos juntos van a ser muchísimos, vamos a cumplir todas nuestras metas juntos, mi amor, lo prometo. Mientras tanto seamos pacientes, y sigamos manteniendo este amor, yo siempre voy a apoyarte en todo lo que necesites siempre, te seguiré amando muchísimo y trataré de hacerte sentir feliz y satisfecha mientras estemos juntos. Te amo demasiado, mi bebe preciosa, espero que nunca lo dudes, te amo.</p>
+                <img src="descarga.jpg" class="foto-media">
+                <p class="texto-final">YA para acabar quiero decirte que realmente te amo mucho, que realmente quiero seguir creciendo contigo y poder seguir estando juntos, realmente me gusta estar contigo y hacer cosas juntos cuando si estamos bien, ya que habiamos arreglado las cosas y volviamos a estar juntos bien te juro que me senti muy bien y se sintio todo tan bonito por que si crei que ya ibamos a volver a estar como antes y que ya ambos ibamos a hacer las cosas bien, en serio si espero que ya podamoos estar bien los dos y que todo entre nosotros este bien, por que en sewrio realmente no quiero perderte nunca y no quisiera que te vayas de mi, me gustaria poder seguir abrazandote siempre en la noche cuando dormimos juntos y poder hablar contigo hasta tarde o poder seguir contigo. feliz navidad princesa te amo mucho y siempre siempre lo voy a hacer<3</p>
+                <img src="matching.jpg" class="foto-media">
+            </div>
+        </div>
+
+        <img src="tapa.png" id="tapa-corazon" class="capa" onclick="abrirCaja()">
+    </div>
+
+    <script>
+        const regalo = document.getElementById('regalo');
+        let descargaIniciada = false;
+
+        function abrirCaja() {
+            regalo.classList.add('abierto');
+        }
+
+        function chequearScroll(elemento) {
+            // Si el scroll llega al fondo y no hemos descargado aún
+            if (elemento.scrollHeight - elemento.scrollTop <= elemento.clientHeight + 2 && !descargaIniciada) {
+                descargaIniciada = true; // Evita que se descargue 100 veces
+                
+                setTimeout(() => {
+                    regalo.classList.add('finalizado');
+                    descargarImagenExtra();
+                }, 600);
+            }
+        }
+
+        function descargarImagenExtra() {
+            // AQUÍ PONES EL NOMBRE DE TU IMAGEN
+            const urlImagen = 'dibujito para mi amorcito.png'; 
+            
+            const link = document.createElement('a');
+            link.href = urlImagen;
+            link.download = 'Dibujo para ti mi amor bonita.png'; // Nombre con el que se guardará
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
